@@ -1,2 +1,9 @@
 pub mod lists;
 pub mod help;
+pub mod copy;
+pub mod moveing;
+pub mod remove;
+pub mod removedir;
+pub mod makefile;
+pub mod makefolder;
+pub mod pwd;

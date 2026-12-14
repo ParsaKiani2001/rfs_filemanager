@@ -1,6 +1,7 @@
 use std::fs;
 use std::env;
 use std::io;
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 use std::cmp;
 
@@ -9,15 +10,6 @@ pub struct LsOptions {
     all: bool,
     permissions: bool,
     size: bool,
-}
-impl LsOptions {
-    pub fn new() -> Self{
-        Self{
-            all :false,
-            permissions:false,
-            size:false,
-        }
-    }
 }
 
 pub fn parse_ls_args(args: &[String]) -> (LsOptions, String) {
@@ -85,6 +77,7 @@ pub fn list(path:&str,options: &LsOptions)-> io::Result<()> {
         let cot = max_ch.saturating_sub(name_str.len());
         output.push_str(&" ".repeat(cot));
         output.push('\t');
+        #[cfg(unix)]
         if options.permissions {
             let mode = mdata.permissions().mode();
             let rwx = permission_to_rwx(mode);
