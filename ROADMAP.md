@@ -1,234 +1,191 @@
-# RFS — Project Roadmap
+# RFS — Roadmap
 
-**RFS** is a cross-platform file management system written in Rust.
+RFS is intended to evolve into a cross-platform file management system built with Rust.
 
-The goal is to evolve RFS from a command-line file manager into a modular file management platform supporting local storage, network storage, and a graphical user interface.
+The project roadmap focuses on modular architecture, multi-platform support, network storage, and eventually a graphical interface.
 
----
+## Phase 1 — Core CLI File Manager
 
-## Project Vision
+- [x] Basic command-line structure
+- [x] List files and directories (`ls`)
+- [x] Copy files (`cp`)
+- [x] Move files (`mv`)
+- [x] Remove files (`rm`)
+- [x] Create directories (`mkdir`)
+- [x] Remove empty directories (`rmdir`)
+- [x] Create files (`touch`)
+- [ ] Directory tree visualization (`tree`)
+- [ ] File information (`stat`)
+- [ ] File searching (`find`)
+- [ ] Sorting and filtering
+- [ ] Improved symbolic link handling
+- [ ] Better error handling
 
-RFS aims to provide a unified file management experience across Linux and Windows, with support for:
+## Phase 2 — Cross-Platform Support
 
-- Local filesystem management
-- Directory tree visualization
-- Network storage and NAS connections
-- Multiple file transfer protocols
-- Graphical user interface
-- Extensible storage providers
+Build RFS for different operating systems and CPU architectures.
 
-## Development Roadmap
+### Operating Systems
 
-### Phase 1 — Core CLI File Manager
+- [ ] Linux
+- [ ] Windows
 
-**Goal:** Build a reliable command-line file management tool.
+### CPU Architectures
 
-- [x] Initial Rust project
-- [x] `ls` — List directory contents
-- [x] `cp` — Copy files and directories
-- [x] `mv` — Move and rename files
-- [x] `rm` — Remove files and directories
-- [x] `mkdir` — Create directories
-- [x] `rmdir` — Remove empty directories
-- [x] `touch` — Create files
-- [ ] `pwd` — Display working directory
-- [ ] `tree` — Display directory structures
-- [ ] `stat` — Display file metadata
-- [ ] `find` — Search files and directories
-- [ ] Improved permissions and metadata support
-- [ ] Human-readable file sizes
-- [ ] Sorting by name, size, and modification time
-- [ ] Symbolic link handling
-- [ ] Better error handling and validation
+- [ ] x64 — x86_64 / AMD64
+- [ ] ARM64 — AArch64
 
-### Phase 2 — Cross-Platform Support
+### Platform Improvements
 
-**Goal:** Ensure consistent behavior across Linux and Windows.
+- [ ] Separate platform-specific implementations
+- [ ] Unix permissions support
+- [ ] Windows file attributes and permissions
+- [ ] Platform-independent filesystem operations
+- [ ] Consistent behavior across operating systems
+- [ ] Automated builds for supported targets
+- [ ] Test binaries on real x64 and ARM64 environments
 
-- [ ] Linux support
-- [ ] Windows support
-- [ ] Platform-specific filesystem abstractions
-- [ ] Cross-platform path handling
-- [ ] Platform-specific permissions and metadata
-- [ ] Symbolic link compatibility
-- [ ] Windows ACL support
-- [ ] Cross-platform automated tests
-- [ ] Release binaries for Linux and Windows
+### Initial Target Matrix
 
-### Phase 3 — Core Architecture
+| Operating System | x64 | ARM64 |
+|---|---|---|
+| Linux | x86_64-unknown-linux-gnu | aarch64-unknown-linux-gnu |
+| Windows | x86_64-pc-windows-msvc | aarch64-pc-windows-msvc |
 
-**Goal:** Separate filesystem operations from CLI commands and prepare for network storage.
+Target availability and dependencies will be verified during implementation. Some targets may require cross-compilation toolchains or native build environments.
+
+## Phase 3 — Core Architecture
+
+Refactor the project into reusable and independent modules.
 
 - [ ] Introduce a shared filesystem abstraction
-- [ ] Design a unified `FileSystem` interface
-- [ ] Implement a local filesystem provider
-- [ ] Introduce common file and directory metadata models
-- [ ] Standardize filesystem errors
-- [ ] Add asynchronous I/O support where needed
-- [ ] Separate CLI, Core, and Provider layers
-- [ ] Provider registration and lifecycle management
+- [ ] Separate CLI from filesystem logic
+- [ ] Create common file and directory models
+- [ ] Introduce unified error types
+- [ ] Create provider-based architecture
+- [ ] Support synchronous and asynchronous operations where appropriate
+- [ ] Add unit and integration tests
 
-### Phase 4 — Network Storage and NAS
-
-**Goal:** Connect to remote storage systems through a unified interface.
-
-- [ ] SMB / Windows Network Shares
-- [ ] NAS connectivity
-- [ ] FTP support
-- [ ] SFTP support
-- [ ] WebDAV support
-- [ ] Remote directory browsing
-- [ ] Remote file upload and download
-- [ ] Remote file and directory operations
-- [ ] Connection profiles
-- [ ] Secure credential storage
-- [ ] Connection testing and error recovery
-
-**Planned storage URI examples:**
+Proposed structure:
 
 ```text
-local:///home/user/documents
+src/
+├── main.rs
+├── cli/
+│   ├── mod.rs
+│   └── commands/
+├── core/
+│   ├── mod.rs
+│   ├── filesystem.rs
+│   ├── entry.rs
+│   └── errors.rs
+├── providers/
+│   ├── mod.rs
+│   ├── local.rs
+│   ├── smb.rs
+│   ├── ftp.rs
+│   ├── sftp.rs
+│   └── webdav.rs
+├── config/
+│   ├── mod.rs
+│   └── connections.rs
+└── gui/
+    └── mod.rs
+```
+
+## Phase 4 — Network Storage
+
+Add support for remote filesystems.
+
+- [ ] SMB / Windows Shares
+- [ ] NAS connections
+- [ ] FTP
+- [ ] SFTP
+- [ ] WebDAV
+- [ ] Connection profiles
+- [ ] Credential management
+- [ ] Remote file operations
+- [ ] Connection status and error handling
+
+Example connection formats:
+
+```text
+local:///home/user
 smb://nas-server/shared
 sftp://192.168.1.50/home/backups
 ftp://192.168.1.60/files
-webdav://storage.example.com/remote.php/webdav
+webdav://server.example.com/files
 ```
 
-### Phase 5 — Graphical User Interface
+Credentials should be stored securely using the operating system's credential storage facilities rather than plain-text configuration files.
 
-**Goal:** Provide a modern graphical file management experience.
+## Phase 5 — Graphical User Interface
+
+Introduce a GUI while preserving the existing core functionality.
 
 Potential technologies:
 - GTK4 with Rust
-- Tauri with React and Rust
+- Tauri with Rust and React
 
 Planned features:
 
-- [ ] Main application window
 - [ ] File and directory browser
-- [ ] Directory Tree View
+- [ ] Sidebar for local and remote locations
 - [ ] Dual-pane file manager
-- [ ] Drag and Drop
-- [ ] File previews
+- [ ] Drag and drop
+- [ ] File preview
 - [ ] Context menus
-- [ ] File properties dialog
 - [ ] Connection manager
-- [ ] NAS and remote storage browser
-- [ ] Dark and light themes
-- [ ] Keyboard shortcuts
+- [ ] Transfer progress
 - [ ] Search interface
+- [ ] Keyboard shortcuts
 
-### Phase 6 — Advanced File Operations
+## Phase 6 — Advanced File Operations
 
-**Goal:** Improve performance and provide advanced file transfer capabilities.
-
-- [ ] Multi-file transfer queue
+- [ ] Transfer queue
+- [ ] Background transfers
+- [ ] Pause and resume
 - [ ] Parallel transfers
-- [ ] Transfer progress monitoring
 - [ ] Transfer speed monitoring
-- [ ] Pause and resume transfers
+- [ ] Checksum verification
 - [ ] Conflict resolution
-- [ ] File integrity verification
-- [ ] Checksum support
-- [ ] Large file handling
-- [ ] Recursive search across storage providers
-- [ ] Background operations
-- [ ] Transfer history
+- [ ] Large file optimization
+- [ ] Improved recovery after interrupted transfers
 
-### Phase 7 — Extensibility and Ecosystem
-
-**Goal:** Make RFS extensible and suitable for future integrations.
+## Phase 7 — Extensibility
 
 - [ ] Plugin architecture
-- [ ] Custom storage providers
-- [ ] Provider configuration system
-- [ ] CLI configuration profiles
-- [ ] Logging and diagnostics
-- [ ] API for external integrations
-- [ ] Documentation and developer guides
-- [ ] Packaging and installation support
+- [ ] External filesystem providers
+- [ ] Custom commands
+- [ ] User-defined actions
+- [ ] Configuration management
+- [ ] Extension documentation
 
----
+## Release Milestones
 
-## Proposed Project Structure
-
-```text
-rfs/
-├── Cargo.toml
-├── Cargo.lock
-├── README.md
-├── ROADMAP.md
-├── LICENSE
-├── src/
-│   ├── main.rs
-│   ├── cli/
-│   │   ├── mod.rs
-│   │   └── commands/
-│   ├── core/
-│   │   ├── mod.rs
-│   │   ├── filesystem.rs
-│   │   ├── entry.rs
-│   │   └── errors.rs
-│   ├── providers/
-│   │   ├── mod.rs
-│   │   ├── local.rs
-│   │   ├── smb.rs
-│   │   ├── ftp.rs
-│   │   ├── sftp.rs
-│   │   └── webdav.rs
-│   ├── config/
-│   │   ├── mod.rs
-│   │   └── connections.rs
-│   └── gui/
-│       └── mod.rs
-└── tests/
-```
-
-*This is a proposed future structure. Modules will be introduced incrementally as the project evolves.*
-
----
-
-## Release Strategy
-
-RFS follows Semantic Versioning:
-
-```text
-MAJOR.MINOR.PATCH
-```
-
-| Version | Description |
+| Version | Target |
 |---|---|
-| `0.1.0` | Initial CLI release |
-| `0.2.0` | Extended CLI and Tree support |
-| `0.3.0` | Cross-platform improvements |
-| `0.4.0` | Core and Provider architecture |
-| `0.5.0` | Initial network storage support |
-| `0.6.0` | Initial GUI |
-| `0.8.0` | Advanced transfer capabilities |
-| `1.0.0` | First stable release |
+| 0.1.0 | Initial CLI file manager |
+| 0.2.0 | Extended CLI and tree |
+| 0.3.0 | Cross-platform x64 and ARM64 support |
+| 0.4.0 | Core architecture and filesystem providers |
+| 0.5.0 | Network storage support |
+| 0.6.0 | Initial GUI |
+| 0.8.0 | Advanced transfer features |
+| 1.0.0 | Stable release |
 
-Release milestones are tentative and may change based on development priorities.
-
----
+These milestones are tentative and may change as development progresses.
 
 ## Design Principles
 
-1. **Cross-platform:** Support Linux and Windows with consistent behavior.
-2. **Modular:** Keep the Core independent from individual storage providers.
-3. **Extensible:** Make it possible to introduce new storage protocols.
-4. **Secure:** Protect credentials and remote connections.
-5. **Efficient:** Support large directories and large file transfers.
-6. **Maintainable:** Keep platform-specific code isolated.
-7. **Unified:** Provide a consistent interface for local and remote filesystems.
+1. **Cross-platform:** Linux and Windows, with x64 and ARM64 support.
+2. **Modular:** Independent components and filesystem providers.
+3. **Extensible:** Easy to add new protocols and features.
+4. **Secure:** Safe credential handling and predictable file operations.
+5. **Efficient:** Rust performance and optimized file transfers.
+6. **Maintainable:** Clear architecture, tests, and documentation.
+7. **Unified:** Consistent file operations across local and remote storage.
 
 ---
 
-## Current Release
-
-**Latest Release:** `v0.1.0`
-
-[View RFS Releases](https://github.com/ParsaKiani2001/rfs_filemanager/releases)
-
----
-
-*RFS — A unified, cross-platform file management system built with Rust.*
+RFS aims to become more than a command-line file manager: a unified, extensible file management platform.
