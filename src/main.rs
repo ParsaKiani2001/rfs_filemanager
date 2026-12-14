@@ -1,4 +1,5 @@
 mod commands;
+mod platform;
 use std::env;
 use std::io;
 use commands::lists::{list, parse_ls_args};

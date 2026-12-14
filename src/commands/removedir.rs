@@ -2,7 +2,6 @@
 use std::fs;
 use std::io;
 use std::path::Path;
-use std::path::PathBuf;
 
 pub fn remove_directories(
     targets: &[String],
